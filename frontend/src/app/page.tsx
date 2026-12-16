@@ -16,7 +16,7 @@ function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const links = ["About", "Experience", "Projects", "Skills", "Contact"];
+  const links = ["About", "Experience", "Projects", "Notes", "Contact"];
 
   return (
     <nav className={cn(
@@ -278,6 +278,39 @@ function Projects() {
   );
 }
 
+/* ── notes ───────────────────────────────────── */
+function Notes() {
+  return (
+    <Section id="notes" className="border-t border-line">
+      <SectionLabel>Notes</SectionLabel>
+      <p className="text-muted text-sm mb-8 max-w-2xl">
+        Short write-ups on delivery, release safety and building with AI, posted on LinkedIn.
+      </p>
+      <ul className="border-t border-line">
+        {portfolio.notes.map(n => (
+          <li key={n.title} className="border-b border-line py-5 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-8">
+            <span className="font-mono text-xs text-muted w-24 shrink-0">{n.date}</span>
+            {n.url ? (
+              <a href={n.url} target="_blank" rel="noopener noreferrer"
+                className="text-paper hover:text-accent underline underline-offset-4 decoration-line hover:decoration-accent transition-colors">
+                {n.title}<span aria-hidden="true"> ↗</span><span className="sr-only"> (LinkedIn, opens in a new tab)</span>
+              </a>
+            ) : (
+              <span className="text-paper">
+                {n.title} <span className="font-mono text-xs text-muted">· coming soon</span>
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+      <a href={portfolio.linkedin} target="_blank" rel="noopener noreferrer"
+        className="inline-block mt-6 font-mono text-sm text-paper underline underline-offset-4 decoration-line hover:decoration-accent hover:text-accent transition-colors">
+        All posts on LinkedIn<span aria-hidden="true"> ↗</span><span className="sr-only"> (opens in a new tab)</span>
+      </a>
+    </Section>
+  );
+}
+
 /* ── skills ──────────────────────────────────── */
 function Skills() {
   return (
@@ -451,6 +484,7 @@ export default function Page() {
         <About />
         <Experience />
         <Projects />
+        <Notes />
         <Skills />
         <Education />
         <Contact />

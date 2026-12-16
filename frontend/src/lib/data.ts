@@ -160,7 +160,13 @@ export const portfolio = {
     },
   ] as Project[],
 
-  notes: [] as Note[],
+  // LinkedIn posts, newest first. Add the URL once a post is live; entries without one show as "coming soon".
+  notes: [
+    {
+      title: "LaunchPad: a release gate that reopens sign-offs when the code changes",
+      date: "Dec 2026",
+    },
+  ] as Note[],
 
   education: [
     {
