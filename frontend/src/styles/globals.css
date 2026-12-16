@@ -7,6 +7,27 @@
   --font-display: 'DM Serif Display', serif;
   --font-mono: 'JetBrains Mono', monospace;
   --font-body: 'DM Sans', sans-serif;
+
+  /* dark (default). All text pairs meet WCAG AA (4.5:1) or better. */
+  color-scheme: dark;
+  --ink: 10 10 15;        /* page background */
+  --paper: 244 241 235;   /* primary text */
+  --muted: 163 163 176;   /* secondary text, 7.9:1 on ink */
+  --subtle: 26 26 36;     /* raised surface */
+  --line: 42 42 56;       /* borders */
+  --accent: 238 106 51;   /* 6.3:1 on ink */
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --ink: 250 248 244;
+    --paper: 22 22 29;
+    --muted: 85 85 95;    /* 6.9:1 on ink */
+    --subtle: 239 235 227;
+    --line: 214 208 196;
+    --accent: 178 63 13;  /* 5.5:1 on ink */
+  }
 }
 
 * {
@@ -20,15 +41,20 @@ html {
 }
 
 body {
-  background-color: #0a0a0f;
-  color: #f4f1eb;
+  background-color: rgb(var(--ink));
+  color: rgb(var(--paper));
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: #e8541a;
-  color: #f4f1eb;
+  background: rgb(var(--accent));
+  color: rgb(var(--ink));
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 3px;
 }
 
 ::-webkit-scrollbar {
@@ -36,31 +62,38 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0a0f;
+  background: rgb(var(--ink));
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2a2a38;
+  background: rgb(var(--line));
   border-radius: 2px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #e8541a;
+  background: rgb(var(--accent));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @layer utilities {
+  .hero-grid {
+    background-image: linear-gradient(currentColor 1px, transparent 1px), linear-gradient(90deg, currentColor 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
   .text-gradient {
-    background: linear-gradient(135deg, #f4f1eb 0%, #e8541a 100%);
+    background: linear-gradient(135deg, rgb(var(--paper)) 0%, rgb(var(--accent)) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
-  .border-glow {
-    box-shadow: 0 0 0 1px rgba(232, 84, 26, 0.3);
-  }
-
-  .noise-bg {
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-  }
 }
