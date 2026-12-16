@@ -160,7 +160,7 @@ function Hero() {
         </div>
 
         <p className="max-w-xl text-muted leading-relaxed mb-12 opacity-0 animate-fade-up" style={{ animationDelay: "0.45s", animationFillMode: "forwards" }}>
-          {portfolio.tagline}
+          {portfolio.positioning}
         </p>
 
         <div className="flex flex-wrap gap-4 opacity-0 animate-fade-up" style={{ animationDelay: "0.55s", animationFillMode: "forwards" }}>
@@ -179,9 +179,7 @@ function Hero() {
         {/* stats row */}
         <div className="mt-20 grid grid-cols-3 md:grid-cols-3 gap-8 max-w-lg opacity-0 animate-fade-up" style={{ animationDelay: "0.7s", animationFillMode: "forwards" }}>
           {[
-            { label: "Years Experience", value: 4, suffix: "+" },
-            { label: "Users Served", value: 100, suffix: "K+" },
-            { label: "Efficiency Gains", value: 40, suffix: "%" },
+            { label: "Years Experience", value: 5, suffix: "" },
           ].map(s => (
             <div key={s.label}>
               <div className="font-display text-3xl text-accent">
@@ -217,8 +215,8 @@ function About() {
         <div className="space-y-4">
           {[
             { label: "Location", value: portfolio.location },
+            { label: "Current", value: `${portfolio.experience[0].role}, ${portfolio.experience[0].company}` },
             { label: "Education", value: "M.S. Computer Science, CSUSB" },
-            { label: "Certification", value: "SAFe 5.1 Practitioner" },
             { label: "Email", value: portfolio.email },
           ].map(item => (
             <div key={item.label} className="flex justify-between items-start border-b border-line pb-4">
@@ -284,24 +282,32 @@ function Projects() {
   return (
     <Section id="projects" className="border-t border-line">
       <SectionLabel>Projects</SectionLabel>
-      <div className="grid md:grid-cols-3 gap-px bg-line">
+      <div className="grid md:grid-cols-2 gap-px bg-line">
         {portfolio.projects.map((p, i) => (
-          <div key={i} className="bg-ink p-8 group hover:bg-subtle transition-colors duration-300">
+          <article key={p.title} className="bg-ink p-8 flex flex-col">
             <div className="font-mono text-xs text-accent mb-4 tracking-widest">{String(i + 1).padStart(2, "0")}</div>
-            <div className="inline-block bg-accent/10 text-accent font-mono text-xs px-3 py-1 mb-4">
-              {p.highlight}
-            </div>
             <h3 className="font-display text-xl mb-1">{p.title}</h3>
             <p className="text-muted text-xs font-mono mb-4">{p.subtitle}</p>
-            <p className="text-muted text-sm leading-relaxed mb-6">{p.description}</p>
-            <div className="flex flex-wrap gap-2">
+            <ul className="space-y-2 mb-6">
+              {p.bullets.map(b => (
+                <li key={b} className="flex gap-3 text-muted text-sm leading-relaxed">
+                  <span aria-hidden="true" className="text-accent shrink-0">▸</span>
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="flex flex-wrap gap-2 mb-6">
               {p.tags.map(tag => (
-                <span key={tag} className="font-mono text-xs text-muted border border-line px-2 py-0.5 group-hover:border-accent/30 transition-colors">
-                  {tag}
-                </span>
+                <span key={tag} className="font-mono text-xs text-muted border border-line px-2 py-0.5">{tag}</span>
               ))}
             </div>
-          </div>
+            {p.repo && (
+              <a href={p.repo} target="_blank" rel="noopener noreferrer"
+                className="mt-auto self-start font-mono text-sm text-paper underline underline-offset-4 decoration-line hover:decoration-accent hover:text-accent transition-colors">
+                Code on GitHub<span aria-hidden="true"> ↗</span><span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            )}
+          </article>
         ))}
       </div>
     </Section>
@@ -343,7 +349,7 @@ function Education() {
             <div className="md:col-span-2">
               <div className="font-display text-xl mb-1">{e.degree}</div>
               <div className="text-accent font-mono text-sm mb-2">{e.institution}</div>
-              <div className="text-muted text-sm mb-3">GPA: <span className="text-paper">{e.gpa}</span></div>
+              {e.gpa && <div className="text-muted text-sm mb-3">GPA: <span className="text-paper">{e.gpa}</span></div>}
               {e.courses.length > 0 && (
                 <div className="flex flex-wrap gap-2">
                   {e.courses.map(c => (
