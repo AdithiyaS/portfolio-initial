@@ -10,12 +10,13 @@ const config: Config = {
         body: ["var(--font-body)", "sans-serif"],
       },
       colors: {
-        ink: "#0a0a0f",
-        paper: "#f4f1eb",
-        accent: "#e8541a",
-        muted: "#6b6b78",
-        subtle: "#1a1a24",
-        line: "#2a2a38",
+        // Theme tokens are RGB triples in globals.css, so light and dark both work with opacity modifiers.
+        ink: "rgb(var(--ink) / <alpha-value>)",
+        paper: "rgb(var(--paper) / <alpha-value>)",
+        accent: "rgb(var(--accent) / <alpha-value>)",
+        muted: "rgb(var(--muted) / <alpha-value>)",
+        subtle: "rgb(var(--subtle) / <alpha-value>)",
+        line: "rgb(var(--line) / <alpha-value>)",
       },
       animation: {
         "fade-up": "fadeUp 0.6s ease forwards",

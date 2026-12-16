@@ -1,57 +1,10 @@
-"use client";
-import { useState, useEffect } from "react";
+import Nav from "@/components/Nav";
 import { portfolio, type Project } from "@/lib/data";
-
-/* ── tiny helpers ─────────────────────────────── */
-function cn(...classes: (string | false | undefined)[]) {
-  return classes.filter(Boolean).join(" ");
-}
-
-/* ── nav ─────────────────────────────────────── */
-function Nav() {
-  const [scrolled, setScrolled] = useState(false);
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  const links = ["About", "Experience", "Projects", "Notes", "Contact"];
-
-  return (
-    <nav className={cn(
-      "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-      scrolled ? "bg-ink/90 backdrop-blur border-b border-line" : "bg-transparent"
-    )}>
-      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-        <span className="font-mono text-sm text-accent tracking-widest">AS</span>
-        <ul className="hidden md:flex gap-8">
-          {links.map(l => (
-            <li key={l}>
-              <a
-                href={`#${l.toLowerCase()}`}
-                className="text-sm text-muted hover:text-paper transition-colors duration-200 font-mono tracking-wide"
-              >
-                {l}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <a
-          href={`mailto:${portfolio.email}`}
-          className="text-sm border border-accent text-accent px-4 py-1.5 font-mono hover:bg-accent hover:text-ink transition-all duration-200"
-        >
-          Hire me
-        </a>
-      </div>
-    </nav>
-  );
-}
 
 /* ── section wrapper ─────────────────────────── */
 function Section({ id, children, className }: { id: string; children: React.ReactNode; className?: string }) {
   return (
-    <section id={id} className={cn("py-24 px-6", className)}>
+    <section id={id} className={["py-20 md:py-24 px-6 scroll-mt-16", className].filter(Boolean).join(" ")}>
       <div className="max-w-6xl mx-auto">{children}</div>
     </section>
   );
@@ -75,7 +28,7 @@ const heroFacts = [
 
 function Hero() {
   return (
-    <section className="min-h-[100svh] flex flex-col justify-center px-6 pt-24 pb-16 relative overflow-hidden">
+    <section id="top" className="min-h-[100svh] flex flex-col justify-center px-6 pt-24 pb-16 relative overflow-hidden">
       <div aria-hidden="true" className="absolute inset-0 opacity-[0.04] hero-grid" />
 
       <div className="max-w-6xl mx-auto w-full relative z-10">
@@ -396,9 +349,9 @@ function Footer() {
   return (
     <footer className="border-t border-line px-6 py-8">
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
-        <span className="font-mono text-xs text-muted">© 2025 Adithiya Srinivasan</span>
+        <span className="font-mono text-xs text-muted">© 2026 Adithiya Srinivasan</span>
         <span className="font-mono text-xs text-muted">
-          Built with Next.js · TypeScript · FastAPI · Docker
+          Built with Next.js · TypeScript · Tailwind CSS
         </span>
       </div>
     </footer>
@@ -409,8 +362,11 @@ function Footer() {
 export default function Page() {
   return (
     <>
-      <Nav />
-      <main>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] bg-accent text-ink px-4 py-2 font-mono text-sm">
+        Skip to content
+      </a>
+      <Nav email={portfolio.email} />
+      <main id="main">
         <Hero />
         <About />
         <Experience />
