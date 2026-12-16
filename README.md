@@ -8,9 +8,9 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.111-teal?style=for-the-badge&logo=fastapi)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker)
 
-**Full-Stack Software Engineer | Backend · Cloud · Embedded Systems**
+**Software Engineer | Pipelines · Release gates · AWS/Azure delivery**
 
-[Live Site](https://adithiya.dev) · [LinkedIn](https://linkedin.com/in/adithiya-srinivasan) · [GitHub](https://github.com/adithiya-srinivasan)
+[Live Site](https://adithiya-portfolio.vercel.app) · [LinkedIn](https://www.linkedin.com/in/adithiya-srinivasan) · [GitHub](https://github.com/AdithiyaS)
 
 </div>
 
@@ -49,8 +49,8 @@ adithiya-portfolio/
 ### Run with Docker (Recommended)
 
 ```bash
-git clone https://github.com/adithiya-srinivasan/portfolio.git
-cd portfolio
+git clone https://github.com/AdithiyaS/portfolio-initial.git
+cd portfolio-initial
 cp .env.example .env
 docker compose up --build
 ```
@@ -93,13 +93,17 @@ This project is CI/CD ready via GitHub Actions:
 
 ## 📬 Contact API
 
-The FastAPI backend exposes:
+The site itself links to email and LinkedIn directly; the contact form is not used. The FastAPI backend still exposes:
 
 ```
 POST /api/contact     — Send a message
 GET  /api/health      — Health check
 GET  /docs            — Swagger UI
 ```
+
+## ✏️ Updating content
+
+All site text lives in `frontend/src/lib/data.ts`. Add a LinkedIn post to `notes` (title, date, url); entries without a url show as "coming soon".
 
 ## 📄 License
 
