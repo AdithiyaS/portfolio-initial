@@ -101,6 +101,24 @@ export const portfolio = {
 
   projects: [
     {
+      title: "LaunchPad",
+      subtitle: "Production readiness as code",
+      problem:
+        "A release checklist can be green and still be wrong, because the code changed after someone signed off.",
+      bullets: [
+        "A TypeScript GitHub Action blocks a deploy unless every required gate has linked evidence or a recorded N/A reason.",
+        "A Spring Boot readiness API on PostgreSQL and a React board show each app's gate status across environments.",
+        "Each image is built once with an SBOM and provenance, then the same digest is promoted to production behind an approval gate; Trivy caught a critical base-image CVE on the first CI run, patched before merge.",
+      ],
+      tags: ["Java 21", "Spring Boot", "TypeScript", "React", "PostgreSQL", "GitHub Actions", "Helm", "Terraform", "Azure AKS"],
+      repo: "https://github.com/AdithiyaS/LaunchPad",
+      video: {
+        src: "/media/launchpad-demo.mp4",
+        poster: "/media/launchpad-demo-poster.jpg",
+        caption: "58-second demo: a sign-off reopens when the code behind it changes, and the deploy is blocked until it is proven again. Captions are in the video.",
+      },
+    },
+    {
       title: "CarSearch",
       subtitle: "Vehicle Marketplace Search Platform",
       bullets: [

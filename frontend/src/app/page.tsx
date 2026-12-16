@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
-import { portfolio } from "@/lib/data";
+import { portfolio, type Project } from "@/lib/data";
 
 /* ── tiny helpers ─────────────────────────────── */
 function cn(...classes: (string | false | undefined)[]) {
@@ -198,35 +198,79 @@ function Experience() {
 }
 
 /* ── projects ────────────────────────────────── */
+function RepoLink({ href }: { href: string }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer"
+      className="self-start font-mono text-sm text-paper underline underline-offset-4 decoration-line hover:decoration-accent hover:text-accent transition-colors">
+      Code on GitHub<span aria-hidden="true"> ↗</span><span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  );
+}
+
+function ProjectBody({ p }: { p: Project }) {
+  return (
+    <>
+      {p.problem && <p className="text-paper leading-relaxed mb-4">{p.problem}</p>}
+      <ul className="space-y-2 mb-6">
+        {p.bullets.map(b => (
+          <li key={b} className="flex gap-3 text-muted text-sm leading-relaxed">
+            <span aria-hidden="true" className="text-accent shrink-0">▸</span>
+            <span>{b}</span>
+          </li>
+        ))}
+      </ul>
+      <ul aria-label="Technologies" className="flex flex-wrap gap-2 mb-6">
+        {p.tags.map(tag => (
+          <li key={tag} className="font-mono text-xs text-muted border border-line px-2 py-0.5">{tag}</li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
 function Projects() {
+  const [featured, ...rest] = portfolio.projects;
   return (
     <Section id="projects" className="border-t border-line">
       <SectionLabel>Projects</SectionLabel>
-      <div className="grid md:grid-cols-2 gap-px bg-line">
-        {portfolio.projects.map((p, i) => (
-          <article key={p.title} className="bg-ink p-8 flex flex-col">
-            <div className="font-mono text-xs text-accent mb-4 tracking-widest">{String(i + 1).padStart(2, "0")}</div>
+
+      <article className="grid lg:grid-cols-5 gap-8 lg:gap-12 mb-px border border-line p-6 md:p-8">
+        <div className="lg:col-span-2 flex flex-col">
+          <div className="font-mono text-xs text-accent mb-4 tracking-widest">01 · FEATURED</div>
+          <h3 className="font-display text-3xl mb-1">{featured.title}</h3>
+          <p className="text-muted text-xs font-mono mb-6">{featured.subtitle}</p>
+          <ProjectBody p={featured} />
+          {featured.repo && <div className="mt-auto"><RepoLink href={featured.repo} /></div>}
+        </div>
+        {featured.video && (
+          <figure className="lg:col-span-3">
+            <video
+              className="w-full h-auto border border-line bg-subtle"
+              controls
+              muted
+              playsInline
+              preload="none"
+              width={1280}
+              height={720}
+              poster={featured.video.poster}
+              aria-label={`${featured.title} demo video`}
+            >
+              <source src={featured.video.src} type="video/mp4" />
+              <a href={featured.video.src}>Download the {featured.title} demo video (MP4)</a>
+            </video>
+            <figcaption className="text-muted text-xs font-mono mt-3 leading-relaxed">{featured.video.caption}</figcaption>
+          </figure>
+        )}
+      </article>
+
+      <div className="grid md:grid-cols-2 gap-px bg-line border border-line border-t-0">
+        {rest.map((p, i) => (
+          <article key={p.title} className="bg-ink p-6 md:p-8 flex flex-col">
+            <div className="font-mono text-xs text-accent mb-4 tracking-widest">{String(i + 2).padStart(2, "0")}</div>
             <h3 className="font-display text-xl mb-1">{p.title}</h3>
             <p className="text-muted text-xs font-mono mb-4">{p.subtitle}</p>
-            <ul className="space-y-2 mb-6">
-              {p.bullets.map(b => (
-                <li key={b} className="flex gap-3 text-muted text-sm leading-relaxed">
-                  <span aria-hidden="true" className="text-accent shrink-0">▸</span>
-                  <span>{b}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="flex flex-wrap gap-2 mb-6">
-              {p.tags.map(tag => (
-                <span key={tag} className="font-mono text-xs text-muted border border-line px-2 py-0.5">{tag}</span>
-              ))}
-            </div>
-            {p.repo && (
-              <a href={p.repo} target="_blank" rel="noopener noreferrer"
-                className="mt-auto self-start font-mono text-sm text-paper underline underline-offset-4 decoration-line hover:decoration-accent hover:text-accent transition-colors">
-                Code on GitHub<span aria-hidden="true"> ↗</span><span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            )}
+            <ProjectBody p={p} />
+            {p.repo && <div className="mt-auto"><RepoLink href={p.repo} /></div>}
           </article>
         ))}
       </div>
