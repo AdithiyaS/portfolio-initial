@@ -1,66 +1,10 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { portfolio } from "@/lib/data";
 
 /* ── tiny helpers ─────────────────────────────── */
 function cn(...classes: (string | false | undefined)[]) {
   return classes.filter(Boolean).join(" ");
-}
-
-/* ── animated counter ────────────────────────── */
-function Counter({ value, suffix = "" }: { value: number; suffix?: string }) {
-  const [count, setCount] = useState(0);
-  const ref = useRef<HTMLSpanElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          let start = 0;
-          const step = Math.ceil(value / 40);
-          const timer = setInterval(() => {
-            start += step;
-            if (start >= value) { setCount(value); clearInterval(timer); }
-            else setCount(start);
-          }, 30);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.5 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, [value]);
-
-  return <span ref={ref}>{count}{suffix}</span>;
-}
-
-/* ── typewriter ──────────────────────────────── */
-function Typewriter({ words }: { words: string[] }) {
-  const [index, setIndex] = useState(0);
-  const [displayed, setDisplayed] = useState("");
-  const [deleting, setDeleting] = useState(false);
-
-  useEffect(() => {
-    const word = words[index % words.length];
-    const timeout = setTimeout(() => {
-      if (!deleting) {
-        setDisplayed(word.slice(0, displayed.length + 1));
-        if (displayed.length + 1 === word.length) setTimeout(() => setDeleting(true), 1500);
-      } else {
-        setDisplayed(word.slice(0, displayed.length - 1));
-        if (displayed.length === 0) { setDeleting(false); setIndex(i => i + 1); }
-      }
-    }, deleting ? 40 : 80);
-    return () => clearTimeout(timeout);
-  }, [displayed, deleting, index, words]);
-
-  return (
-    <span className="text-accent font-mono">
-      {displayed}
-      <span className="animate-blink">|</span>
-    </span>
-  );
 }
 
 /* ── nav ─────────────────────────────────────── */
@@ -123,47 +67,32 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 }
 
 /* ── hero ────────────────────────────────────── */
+const heroFacts = [
+  { value: "5 years", label: "Software engineering" },
+  { value: "AWS · Azure", label: "Cloud delivery" },
+  { value: "NJ / NYC", label: "Metro area" },
+];
+
 function Hero() {
   return (
-    <section className="min-h-screen flex flex-col justify-center px-6 relative overflow-hidden">
-      {/* grid bg */}
-      <div className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage: "linear-gradient(#f4f1eb 1px, transparent 1px), linear-gradient(90deg, #f4f1eb 1px, transparent 1px)",
-          backgroundSize: "60px 60px"
-        }}
-      />
-      {/* accent orb */}
-      <div className="absolute top-1/3 right-1/4 w-96 h-96 rounded-full opacity-5"
-        style={{ background: "radial-gradient(circle, #e8541a 0%, transparent 70%)" }}
-      />
+    <section className="min-h-[100svh] flex flex-col justify-center px-6 pt-24 pb-16 relative overflow-hidden">
+      <div aria-hidden="true" className="absolute inset-0 opacity-[0.04] hero-grid" />
 
       <div className="max-w-6xl mx-auto w-full relative z-10">
-        <p className="font-mono text-accent text-sm tracking-[0.3em] uppercase mb-6 opacity-0 animate-fade-up" style={{ animationDelay: "0.1s", animationFillMode: "forwards" }}>
-          Available for opportunities
+        <p className="font-mono text-accent text-sm tracking-[0.3em] uppercase mb-6 animate-fade-up">
+          Software Engineer · Open to new roles
         </p>
 
-        <h1 className="font-display text-6xl md:text-8xl leading-none mb-4 opacity-0 animate-fade-up" style={{ animationDelay: "0.2s", animationFillMode: "forwards" }}>
+        <h1 className="font-display text-5xl sm:text-6xl md:text-8xl leading-none mb-8 animate-fade-up">
           Adithiya<br />
           <span className="text-gradient">Srinivasan</span>
         </h1>
 
-        <div className="text-xl md:text-2xl text-muted mb-8 font-body font-light opacity-0 animate-fade-up" style={{ animationDelay: "0.35s", animationFillMode: "forwards" }}>
-          I build{" "}
-          <Typewriter words={[
-            "scalable APIs",
-            "cloud microservices",
-            "real-time systems",
-            "3D spatial tools",
-            "enterprise backends",
-          ]} />
-        </div>
-
-        <p className="max-w-xl text-muted leading-relaxed mb-12 opacity-0 animate-fade-up" style={{ animationDelay: "0.45s", animationFillMode: "forwards" }}>
+        <p className="max-w-3xl text-xl md:text-2xl text-paper font-light leading-snug mb-12 animate-fade-up">
           {portfolio.positioning}
         </p>
 
-        <div className="flex flex-wrap gap-4 opacity-0 animate-fade-up" style={{ animationDelay: "0.55s", animationFillMode: "forwards" }}>
+        <div className="flex flex-wrap gap-4 animate-fade-up">
           <a href="#projects" className="bg-accent text-ink px-8 py-3 font-mono text-sm tracking-wide hover:bg-paper transition-colors duration-200">
             View Work
           </a>
@@ -171,29 +100,20 @@ function Hero() {
             Get in Touch
           </a>
           <a href={portfolio.github} target="_blank" rel="noopener noreferrer"
-            className="border border-line text-muted px-8 py-3 font-mono text-sm tracking-wide hover:text-paper hover:border-accent transition-colors duration-200">
-            GitHub ↗
+            className="border border-line text-paper px-8 py-3 font-mono text-sm tracking-wide hover:border-accent transition-colors duration-200">
+            GitHub<span aria-hidden="true"> ↗</span><span className="sr-only"> (opens in a new tab)</span>
           </a>
         </div>
 
-        {/* stats row */}
-        <div className="mt-20 grid grid-cols-3 md:grid-cols-3 gap-8 max-w-lg opacity-0 animate-fade-up" style={{ animationDelay: "0.7s", animationFillMode: "forwards" }}>
-          {[
-            { label: "Years Experience", value: 5, suffix: "" },
-          ].map(s => (
-            <div key={s.label}>
-              <div className="font-display text-3xl text-accent">
-                <Counter value={s.value} suffix={s.suffix} />
-              </div>
-              <div className="font-mono text-xs text-muted mt-1 tracking-wide">{s.label}</div>
+        {/* static facts: correct with or without JavaScript */}
+        <dl className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-2xl animate-fade-up">
+          {heroFacts.map(f => (
+            <div key={f.label} className="flex flex-col-reverse">
+              <dt className="font-mono text-xs text-muted mt-1 tracking-wide">{f.label}</dt>
+              <dd className="font-display text-2xl md:text-3xl text-accent">{f.value}</dd>
             </div>
           ))}
-        </div>
-      </div>
-
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-40">
-        <span className="font-mono text-xs text-muted tracking-widest">SCROLL</span>
-        <div className="w-px h-10 bg-gradient-to-b from-muted to-transparent" />
+        </dl>
       </div>
     </section>
   );

@@ -48,7 +48,21 @@ body {
   background: #e8541a;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 @layer utilities {
+  .hero-grid {
+    background-image: linear-gradient(currentColor 1px, transparent 1px), linear-gradient(90deg, currentColor 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
   .text-gradient {
     background: linear-gradient(135deg, #f4f1eb 0%, #e8541a 100%);
     -webkit-background-clip: text;
