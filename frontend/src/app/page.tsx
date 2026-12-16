@@ -152,47 +152,31 @@ function About() {
 
 /* ── experience ──────────────────────────────── */
 function Experience() {
-  const [active, setActive] = useState(0);
-  const exp = portfolio.experience;
-
   return (
     <Section id="experience" className="border-t border-line">
       <SectionLabel>Experience</SectionLabel>
-      <div className="grid md:grid-cols-3 gap-0">
-        {/* tab list */}
-        <div className="flex md:flex-col border-b md:border-b-0 md:border-r border-line overflow-x-auto md:overflow-visible">
-          {exp.map((e, i) => (
-            <button
-              key={i}
-              onClick={() => setActive(i)}
-              className={cn(
-                "text-left px-6 py-4 font-mono text-sm transition-all duration-200 whitespace-nowrap md:whitespace-normal border-b-2 md:border-b-0 md:border-l-2 -mb-px md:mb-0 md:-ml-px",
-                active === i
-                  ? "border-accent text-accent bg-subtle"
-                  : "border-transparent text-muted hover:text-paper hover:bg-subtle/50"
-              )}
-            >
-              <div>{e.company.split(",")[0]}</div>
-              <div className="text-xs opacity-60 mt-0.5">{e.period.split("—")[0].trim()}</div>
-            </button>
-          ))}
-        </div>
-
-        {/* content */}
-        <div className="md:col-span-2 px-0 md:px-10 pt-8 md:pt-0">
-          <div className="mb-1 text-sm text-muted font-mono">{exp[active].period}</div>
-          <h3 className="font-display text-2xl mb-1">{exp[active].role}</h3>
-          <div className="text-accent font-mono text-sm mb-6">{exp[active].company}</div>
-          <ul className="space-y-3">
-            {exp[active].highlights.map((h, i) => (
-              <li key={i} className="flex gap-3 text-muted text-sm leading-relaxed">
-                <span className="text-accent mt-0.5 shrink-0">▸</span>
-                <span>{h}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
+      <ol className="space-y-12">
+        {portfolio.experience.map(e => (
+          <li key={`${e.company}-${e.period}`} className="grid md:grid-cols-3 gap-4 md:gap-10">
+            <div className="font-mono text-sm">
+              <div className="text-paper">{e.period}</div>
+              <div className="text-muted text-xs mt-1">{e.location}</div>
+            </div>
+            <div className="md:col-span-2">
+              <h3 className="font-display text-2xl mb-1">{e.role}</h3>
+              <div className="text-accent font-mono text-sm mb-4">{e.company}</div>
+              <ul className="space-y-3">
+                {e.highlights.map(h => (
+                  <li key={h} className="flex gap-3 text-muted text-sm leading-relaxed">
+                    <span aria-hidden="true" className="text-accent shrink-0">▸</span>
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
     </Section>
   );
 }
@@ -364,97 +348,44 @@ function Education() {
 
 /* ── contact ─────────────────────────────────── */
 function Contact() {
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setStatus("sending");
-    try {
-      const res = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000"}/api/contact`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(form),
-        }
-      );
-      if (res.ok) { setStatus("sent"); setForm({ name: "", email: "", message: "" }); }
-      else setStatus("error");
-    } catch {
-      setStatus("error");
-    }
-  };
-
+  const items = [
+    { label: "Email", href: `mailto:${portfolio.email}`, value: portfolio.email, external: false },
+    { label: "LinkedIn", href: portfolio.linkedin, value: "linkedin.com/in/adithiya-srinivasan", external: true },
+    { label: "GitHub", href: portfolio.github, value: "github.com/AdithiyaS", external: true },
+    { label: "Phone", href: `tel:${portfolio.phone.replace(/[^+\d]/g, "")}`, value: portfolio.phone, external: false },
+  ];
   return (
     <Section id="contact" className="border-t border-line">
       <SectionLabel>Contact</SectionLabel>
-      <div className="grid md:grid-cols-2 gap-16">
+      <div className="grid md:grid-cols-2 gap-12 md:gap-16">
         <div>
           <h2 className="font-display text-4xl mb-6">
             Let&apos;s build<br />
             <span className="italic text-muted">something together.</span>
           </h2>
           <p className="text-muted leading-relaxed mb-8">
-            Open to full-time roles.
+            Open to full-time software engineering roles. Email is the fastest way to reach me.
           </p>
-          <div className="space-y-3">
-            {[
-              { label: "Email", href: `mailto:${portfolio.email}`, value: portfolio.email },
-              { label: "Phone", href: `tel:${portfolio.phone}`, value: portfolio.phone },
-              { label: "LinkedIn", href: portfolio.linkedin, value: "linkedin.com/in/adithiya-srinivasan" },
-              { label: "GitHub", href: portfolio.github, value: "github.com/AdithiyaS" },
-            ].map(item => (
-              <div key={item.label} className="flex gap-4">
-                <span className="font-mono text-xs text-muted w-16 mt-0.5">{item.label}</span>
-                <a href={item.href} target="_blank" rel="noopener noreferrer"
-                  className="text-sm text-paper hover:text-accent transition-colors font-mono">
-                  {item.value} ↗
-                </a>
-              </div>
-            ))}
-          </div>
+          <a href={`mailto:${portfolio.email}`}
+            className="inline-block bg-accent text-ink px-8 py-3 font-mono text-sm tracking-wide hover:bg-paper transition-colors duration-200">
+            Email me
+          </a>
         </div>
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          {[
-            { id: "name", label: "Name", type: "text" },
-            { id: "email", label: "Email", type: "email" },
-          ].map(f => (
-            <div key={f.id}>
-              <label htmlFor={f.id} className="font-mono text-xs text-muted tracking-widest uppercase block mb-2">{f.label}</label>
-              <input
-                id={f.id}
-                type={f.type}
-                required
-                value={form[f.id as "name" | "email"]}
-                onChange={e => setForm(prev => ({ ...prev, [f.id]: e.target.value }))}
-                className="w-full bg-subtle border border-line px-4 py-3 text-paper text-sm font-mono focus:border-accent focus:outline-none transition-colors"
-              />
+        <dl className="space-y-4 self-end">
+          {items.map(item => (
+            <div key={item.label} className="flex flex-col sm:flex-row sm:gap-4 border-b border-line pb-4">
+              <dt className="font-mono text-xs text-muted w-20 shrink-0 sm:mt-0.5">{item.label}</dt>
+              <dd className="min-w-0">
+                <a href={item.href}
+                  {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="text-sm text-paper hover:text-accent transition-colors font-mono break-all">
+                  {item.value}
+                  {item.external && <><span aria-hidden="true"> ↗</span><span className="sr-only"> (opens in a new tab)</span></>}
+                </a>
+              </dd>
             </div>
           ))}
-          <div>
-            <label htmlFor="message" className="font-mono text-xs text-muted tracking-widest uppercase block mb-2">Message</label>
-            <textarea
-              id="message"
-              rows={5}
-              required
-              value={form.message}
-              onChange={e => setForm(prev => ({ ...prev, message: e.target.value }))}
-              className="w-full bg-subtle border border-line px-4 py-3 text-paper text-sm font-mono focus:border-accent focus:outline-none transition-colors resize-none"
-            />
-          </div>
-          <button
-            type="submit"
-            disabled={status === "sending" || status === "sent"}
-            className="w-full bg-accent text-ink py-3 font-mono text-sm tracking-wide hover:bg-paper transition-colors duration-200 disabled:opacity-50"
-          >
-            {status === "idle" && "Send Message"}
-            {status === "sending" && "Sending..."}
-            {status === "sent" && "Message Sent ✓"}
-            {status === "error" && "Failed — Retry"}
-          </button>
-        </form>
+        </dl>
       </div>
     </Section>
   );
